@@ -1,0 +1,10 @@
+class CreateJournal < ActiveRecord::Migration[7.1]
+  def change
+    create_table :journals, id: :uuid do |t|
+      t.string :title , null: false
+      t.text :content , null: false
+      t.string :mood, null: false
+      t.timestamps
+    end
+  end
+end

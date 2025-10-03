@@ -1,0 +1,18 @@
+div.container.mx-auto.p-6
+
+  h1.text-3xl.font-bold.mb-6 Edit Journal
+
+  div.bg-white.shadow-lg.rounded-xl.p-6
+    = form_with model: @journal, url: journal_path(@journal), method: "put" do |f|
+      div.mb-4
+        = f.label :title, "Journal title", class: "block text-sm font-medium text-gray-700 mb-1"
+        = f.text_field :title, class: "w-full border rounded-lg p-2"
+      div.mb-4
+        = f.label :content, "Content", class: "block text-sm font-medium text-gray-700 mb-1"
+        = f.text_area :content, rows: 4, class: "w-full border rounded-lg p-2"
+      div.mb-4
+        = f.select :mood, options_for_select([['Happy', "happy"], ['Sad', "sad"], ['Excited', "excited"]], @journal.mood), class: "w-full border rounded-lg p-2"
+      / Action Buttons
+      div.flex.space-x-4
+        = f.submit "Update Movie", class: "bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+        = link_to "Cancel", journal_path(@journal), class: "bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300"

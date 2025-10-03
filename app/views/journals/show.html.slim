@@ -1,0 +1,24 @@
+div.container.mx-auto.p-6
+  / ====== Title ======
+  h1.text-3xl.font-bold.mb-6 = @journal.title
+
+  / ====== Recipe Card ======
+  div.bg-white.shadow-lg.rounded-xl.p-6.space-y-6
+    div
+      h2.text-xl.font-semibold.mb-2 Content
+      p.text-gray-700.whitespace-pre-line = @journal.content
+    div
+      h2.text-xl.font-semibold.mb-2 Mood
+      - if @journal.mood == "happy"
+        p.text-yellow-600.mb-3 = "😀"
+      - elsif @journal.mood == "sad" 
+        p.text-green-600.mb-3 = "😢"
+      - elsif @journal.mood == "excited"
+        p.text-gray-600.mb-3 = "🤩"
+
+  / ====== Actions ======
+  div.mt-6.flex.space-x-4
+    = link_to "Edit", edit_journal_path(@journal), class: "bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600"
+    = form_with url: journal_path(@journal), method: :delete do |f|
+      = f.submit "Delete", class: "bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600"
+    = link_to "Back to journals", journals_path, class: "bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300"
